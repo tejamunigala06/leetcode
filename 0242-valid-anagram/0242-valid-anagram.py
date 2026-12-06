@@ -1,3 +1,9 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        return sorted(s) == sorted(t)
+        if len(s) != len(t):
+            return False
+        count={}
+        for char in set(s):
+            if s.count(char) != t.count(char):
+                return False
+        return True
